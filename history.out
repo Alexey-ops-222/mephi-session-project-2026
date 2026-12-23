@@ -1,0 +1,142 @@
+    1  sudo nano /etc/squid/squid.conf
+    2  sudo dnf install -y squid
+    3  sudo dnf clean all 
+    4  sudo dnf install squid
+    5  sudo systemctl start squid
+    6  sudo systemctl status squid
+    7  sudo nano /etc/squid/squid.conf
+    8  sudo squid -k parse
+    9  sudo nano /etc/squid/squid.conf
+   10  sudo squid -k parse
+   11  sudo systemctl restart squid
+   12  sudo systemctl status squid
+   13  grep -v '^#\|^$' /etc/squid/squid.conf | grep -E "skillfactory|yandex|mail_services|work_time"
+   14  ls /run/media/root/
+   15  lsmod | grep vbox
+   16  systemctl status vboxadd-service
+   17  sudo rm -rf /opt/VBoxGuestAdditions-7.2.4
+   18  sudo dnf reinstall -y VirtualBox-guest-additions
+   19  sudo reboot
+   20  systemctl status vboxadd-service
+   21  sudo systemctl stop vboxadd-service
+   22  sudo systemctl disable vboxadd-service
+   23  sudo rm -f /usr/lib/systemd/system/vboxadd-service.service 
+   24  sudo rm -rf /opt/VBoxGuestAdditions-7.2.4
+   25  rpm -qa | grep -i  virtualbox
+   26  ls /opt/ | grep Vbox
+   27  ls /opt/ | grep VBox
+   28  sudo dnf reinstall -y VirtualBox-guest-additions VirtualBox-kmod
+   29  sudo systenctl daemon-reload
+   30  sudo systemctl daemon-reload
+   31  sudo systemctl enable --now vboxadd-service
+   32  sudo  reboot
+   33  exit
+   34  ip a
+   35  nmcli con show
+   36  nmcli con show "имя_соединения" | grep ipv4.method
+   37  nmcli con show "enp0s3" | grep ipv4.method
+   38  hostnamectl set-hostname mephi-2026.domain.local
+   39  cat /etc/hostname
+   40  echo "127.0.0.1 mephi-2026.domain.local mephi-2026" >> /etc/hosts
+   41  cat /etc/hosts
+   42  exec bash
+   43  ping -c 4 8.8.8.8 > ping.out
+   44  cat ping.out
+   45  nmcli con show "enp0s3" | grep autoconnect
+   46  dnf update -y
+   47  reboot
+   48  lsblk
+   49  fdisk /dev/sdb
+   50  lsblk
+   51  blkid /dev/sdb1
+   52  mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   53  blkid /dev/sdb1
+   54  mkdir -p /mephi-web
+   55  echo "LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 2" >> /etc/fstab
+   56  tail -3 /etc/fstab
+   57  mount -a
+   58  df -h | grep mephi-web
+   59  systemctl daemon-reload
+   60  df -h | grep mephi-web
+   61  systemctl enable --now nginx
+   62  systemctl status nginx --no-pager
+   63  journalctl -u nginx -b > ~/journalctl.out
+   64  cat ~/journalctl.out
+   65  groupadd -g 5500 developers
+   66  groupadd -g 4444 curators
+   67  useradd -u 5501 -m -G developers user1
+   68  useradd -u 5502 -m -G developers user2
+   69  useradd -u 5503 -m -G developers user3
+   70  useradd -m -G curators curator1
+   71  useradd -m -G curators curator2
+   72  id user1
+   73  id user2
+   74  id user3
+   75  id curator1
+   76  id curator2
+   77  getent group curators
+   78  getent group developers
+   79  mkdir -p /data/mephi-2026
+   80  chown root:developers /data/mephi-2026
+   81  chmod 2770 /data/mephi-2026
+   82  ls -ld /data/mephi-2026
+   83  stat /data/mephi-2026
+   84  setfacl -m g:curators:r-x /data/mephi-2026
+   85  setfacl -d -m g:developers:rw- /data/mephi-2026
+   86  setfacl -d -m g:curators:r-- /data/mephi-2026
+   87  setfacl -d -m o::--- /data/mephi-2026
+   88  getfacl /data/mephi-2026
+   89  sudo -u user1 touch /data/mephi-2026/test_user1.txt
+   90  sudo -u user2 bash -c 'echo "user2 write" >> /data/mephi-2026/test_user1.txt'
+   91  sudo -u user3 bash -c 'echo "user3 write" >> /data/mephi-2026/test_user1.txt'
+   92  sudo -u curator1 cat /data/mephi-2026/test_user1.txt
+   93  sudo -u curator1 touch /data/mephi-2026/test_curator.txt
+   94  sudo -u nobody ls /data/mephi-2026
+   95  getfacl /data/mephi-2026/test_user1.txt
+   96  rm -f /data/mephi-2026/test_user1.txt
+   97  ls -l /usr/sbin/tcpdump
+   98  getcap /usr/sbin/tcpdump
+   99  setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump
+  100  getcap /usr/sbin/tcpdump
+  101  ls -l /usr/sbin/tcpdump
+  102  timeout 5 sudo -u user1 tcpdump -c 1 -i enp0s3
+  103  getcap /usr/sbin/tcpdump > ~/getcap.out
+  104  getenforce
+  105  sestatus
+  106  grep ^SELINUX= /etc/selinux/config
+  107  getenforce > ~/getenforce.out
+  108  cat /etc/nginx/nginx.conf | grep -v '^#' | grep -v '^$'
+  109  which semanage || echo "semanage not found"
+  110  echo "Hello from Student: M265267" > /mephi-web/index.html
+  111  sed -i 's|root         /usr/share/nginx/html;|root         /mephi-web;|' /etc/nginx/nginx.conf
+  112  grep -n "root" /etc/nginx/nginx.conf
+  113  semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?"
+  114  restorecon -Rv /mephi-web
+  115  ls -Z /mephi-web
+  116  nginx -t
+  117  systemctl restart nginx
+  118  curl http://localhost/
+  119  curl http://localhost/ > curl.out
+  120  V
+  121  cat curl.out
+  122  ls -l /usr/sbin/nologin
+  123  usermod -s /usr/sbin/nologin curator1
+  124  usermod -s /usr/sbin/nologin curator2
+  125  getent passwd curator1 curator2 user1
+  126  sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS   90/' /etc/login.defs
+  127  grep PASS_MAX_DAYS /etc/login.defs
+  128  chage -M 90 user1
+  129  chage -M 90 user2
+  130  chage -M 90 user3
+  131  chage -M 90 curator1
+  132  chage -M 90 curator2
+  133  chage -l user1
+  134  grep -q '^minlen' /etc/security/pwquality.conf || echo "minlen = 12" >> /etc/security/pwquality.conf
+  135  sed -i 's/^# *minlen.*/minlen = 12/' /etc/security/pwquality.conf
+  136  grep minlen /etc/security/pwquality.conf
+  137  grep pwquality /etc/pam.d/system-auth /etc/pam.d/password-auth 2>/dev/null
+  138  cat /mephi-web/index.html
+  139  curl http://localhost/
+  140  $ curl http://localhost/
+  141  curl http://localhost/
+  142  history > ~/history.out
